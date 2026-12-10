@@ -339,6 +339,9 @@ def api_info():
     if not messages:
         messages = ["塩分・水分補給を忘れずに！"]
 
+    # メッセージ件数が減っても範囲外にならないよう補正する
+    MESSAGE_INDEX %= len(messages)
+
     msg = messages[MESSAGE_INDEX]
     msg = message_parse(msg)
 
