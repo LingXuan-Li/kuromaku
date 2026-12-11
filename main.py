@@ -300,7 +300,7 @@ def build_for_col(col_index):
         team_x = None
         team_y = None
         game = None
-        next_game = None
+        next_t = None
         nxt = dashboard_data[0] if len(dashboard_data) > 0 else None
         g = dashboard_data[1] if len(dashboard_data) > 1 else None
 
@@ -313,11 +313,11 @@ def build_for_col(col_index):
         nxt = dashboard_data[current_idx + 1] if current_idx + 1 < len(dashboard_data) else None
 
         if not nxt:
-            next_game = None
+            next_t = None
         elif nxt.get("team_x") == "---" and nxt.get("team_y") == "---":
-            next_game = "---"
+            next_t = "---"
         else:
-            next_game = f'{nxt.get("team_x")} vs {nxt.get("team_y")}'
+            next_t = f'{nxt.get("team_x")} vs {nxt.get("team_y")}'
 
         g = dashboard_data[current_idx + 2] if current_idx + 2 < len(dashboard_data) else None
 
@@ -325,7 +325,7 @@ def build_for_col(col_index):
         "teamX": team_x,
         "teamY": team_y,
         "game": game,
-        "next": next_game,
+        "next": next_t,
         "next_game": nxt.get("game") if nxt else None,
         "gathering": f'{g.get("team_x")} ・ {g.get("team_y")}' if g else None
     }
