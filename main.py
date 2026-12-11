@@ -279,6 +279,17 @@ def build_for_col(col_index):
             "gathering": None
         }
 
+    # 全試合が完了している場合は表示項目をすべて空にする
+    if all(g.get("status") == "done" for g in dashboard_data):
+        return {
+            "teamX": None,
+            "teamY": None,
+            "game": None,
+            "next": None,
+            "next_game": None,
+            "gathering": None
+        }
+
     current_idx = next(
         (i for i, g in enumerate(dashboard_data) if g.get("status") == "current"),
         None
@@ -339,11 +350,13 @@ def api_info():
     if not messages:
         messages = ["塩分・水分補給を忘れずに！"]
 
-    # メッセージ件数が減っても範囲外にならないよう補正する
     MESSAGE_INDEX %= len(messages)
 
-    msg = messages[MESSAGE_INDEX]
-    msg = message_parse(msg)
+    try:
+        msg = message_parse(messages[MESSAGE_INDEX])
+    except Exception:
+        MESSAGE_INDEX = 0
+        msg = message_parse(messages[0])
 
     MESSAGE_INDEX = (MESSAGE_INDEX + 1) % len(messages)
 
